@@ -1439,10 +1439,6 @@ public class ViewPager extends ViewGroup {
         int childWidthMeasureSpec = MeasureSpec.makeMeasureSpec(childWidthSize, MeasureSpec.EXACTLY);
         int childHeightMeasureSpec = MeasureSpec.makeMeasureSpec(childHeightSize, MeasureSpec.EXACTLY);
 
-        if (mFirstLayout) {
-            mCurItem = mirrorPosition(0);
-        }
-
         // Make sure we have created all fragments that we need to have shown.
         mInLayout = true;
         populate();
