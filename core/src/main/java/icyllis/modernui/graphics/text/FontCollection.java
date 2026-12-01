@@ -334,7 +334,8 @@ public class FontCollection {
                         return 2;
                     }
                     if (family.getClosestMatch(FontPaint.NORMAL) instanceof EmojiFont) {
-                        return UNSUPPORTED_FONT_SCORE;
+                        return ch >= 0x1F000 && ch <= 0x1FAFF
+                                ? 1 : UNSUPPORTED_FONT_SCORE;
                     }
                     return 1;
                 }
