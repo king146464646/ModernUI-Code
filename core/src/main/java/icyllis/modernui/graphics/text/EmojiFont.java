@@ -28,6 +28,7 @@ import icyllis.modernui.graphics.Rect;
 import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 
@@ -45,6 +46,7 @@ public final class EmojiFont implements Font {
 
     private final String mName;
     private final IntSet mCoverage;
+    private final IntSet mDefaultEmoji = new IntOpenHashSet();
     private final float mBaseSize;
     private final float mBaseAscent; // positive
     private final float mBaseDescent;
@@ -68,6 +70,12 @@ public final class EmojiFont implements Font {
                      @Nullable Function<String, Image> imageLoader) {
         mName = name;
         for (CharSequence key : map.keySet()) {
+            if (key.length() > 0) {
+                int first = Character.codePointAt(key, 0);
+                if (!Emoji.isEmoji(first) || Emoji.isEmojiPresentation(first)) {
+                    mDefaultEmoji.add(first);
+                }
+            }
             for (int i = 0, e = key.length(); i < e; ) {
                 int cp = Character.codePointAt(key, i);
                 coverage.add(cp);
@@ -118,6 +126,10 @@ public final class EmojiFont implements Font {
     @Override
     public boolean hasGlyph(int ch, int vs) {
         return mCoverage.contains(ch);
+    }
+
+    boolean isDefaultEmoji(int ch) {
+        return mDefaultEmoji.contains(ch);
     }
 
     @Override

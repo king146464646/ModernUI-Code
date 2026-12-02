@@ -333,8 +333,8 @@ public class FontCollection {
                     if (Emoji.isTagSpecChar(ch) || ch == Emoji.CANCEL_TAG) {
                         return 2;
                     }
-                    if (family.getClosestMatch(FontPaint.NORMAL) instanceof EmojiFont) {
-                        return ch >= 0x1F000 && ch <= 0x1FAFF
+                    if (family.getClosestMatch(FontPaint.NORMAL) instanceof EmojiFont emojiFont) {
+                        return !Emoji.isEmoji(ch) && emojiFont.isDefaultEmoji(ch)
                                 ? 1 : UNSUPPORTED_FONT_SCORE;
                     }
                     return 1;
